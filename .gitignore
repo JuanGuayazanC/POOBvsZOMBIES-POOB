@@ -1,0 +1,4 @@
+bin/
+*.class
+*.ctxt
+docs/javadoc/
