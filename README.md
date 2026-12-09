@@ -49,7 +49,7 @@ Escuela Colombiana de Ingeniería Julio Garavito
 
 - Lenguaje: `Java`
 - Herramientas: `BlueJ`, `JUnit`, `IntelliJ IDEA`
-- Dependencias: JUnit 4, librerías estándar de Java
+- Dependencias: JUnit 5, librerías estándar de Java
 
 ---
 
@@ -57,14 +57,14 @@ Escuela Colombiana de Ingeniería Julio Garavito
 
 ### Clonar el repositorio
 ```bash
-git clone https://github.com/JuanSebastianGuayazanClavijoECI/POOBvsZOMBIES-POOB.git
+git clone https://github.com/JuanGuayazanC/POOBvsZOMBIES-POOB.git
 ```
 
 ### Requisitos
 
 * Java 8+
 * BlueJ, Eclipse o IntelliJ IDEA 
-* JUnit 4+
+* JUnit 5
 
 ### Instalación
 
@@ -75,7 +75,17 @@ git clone https://github.com/JuanSebastianGuayazanClavijoECI/POOBvsZOMBIES-POOB.
 
 ## ▶️ Uso
 
-Perfecto 🙌 Aquí te dejo cómo quedaría la **sección de Uso** en tu README de **POOBvsZOMBIES**, con el formato que me compartiste:
+```bash
+# Desde la carpeta del proyecto
+javac -encoding utf-8 -d bin src/domain/*.java src/presentation/*.java
+java -cp bin presentation.Start
+```
+
+> [!TIP]
+> También puedes ejecutar la clase `Start` desde tu IDE (IntelliJ IDEA, Eclipse o BlueJ).
+
+> [!IMPORTANT]
+> La carpeta `src/presentation/resources` contiene las imágenes y los sonidos del juego. Algunas clases las buscan desde la raíz del repositorio (`src/presentation/...`) y otras desde `src/` (`presentation/...`).
 
 ---
 
@@ -107,92 +117,31 @@ java src/presentation/Start
 
 ## 🧪 Pruebas
 
-```bash
-javac -d bin src/domain/*.java src/presentation/*.java src/test/GameTest.java
-```
+Las pruebas están en `src/test/GameTest.java` y usan JUnit 5. Ejecútalas desde tu IDE.
 
 ---
 
 ## 📁 Estructura del Proyecto
 
-```bash
-📦 POOBvsZOMBIES-POOB
- ┣ 📂 src
- ┃ ┣ 📂 domain
- ┃ ┃ ┣ 📜 Attacking.java
- ┃ ┃ ┣ 📜 Basic.java
- ┃ ┃ ┣ 📜 Board.java
- ┃ ┃ ┣ 📜 Brainstein.java
- ┃ ┃ ┣ 📜 Buckethead.java
- ┃ ┃ ┣ 📜 Cell.java
- ┃ ┃ ┣ 📜 Character.java
- ┃ ┃ ┣ 📜 Conehead.java
- ┃ ┃ ┣ 📜 Defensive.java
- ┃ ┃ ┣ 📜 ECIPlant.java
- ┃ ┃ ┣ 📜 ECIZombie.java
- ┃ ┃ ┣ 📜 Evolve.java
- ┃ ┃ ┣ 📜 GameManager.java
- ┃ ┃ ┣ 📜 GameManagerMIvsMO.java
- ┃ ┃ ┣ 📜 GameManagerMIvsMS.java
- ┃ ┃ ┣ 📜 GameManagerMSvsMO.java
- ┃ ┃ ┣ 📜 GameManagerMSvsMS.java
- ┃ ┃ ┣ 📜 GameManagerPvsMO.java
- ┃ ┃ ┣ 📜 Generate.java
- ┃ ┃ ┣ 📜 Movement.java
- ┃ ┃ ┣ 📜 Pea.java
- ┃ ┃ ┣ 📜 Peashooter.java
- ┃ ┃ ┣ 📜 Plant.java
- ┃ ┃ ┣ 📜 POOBvsZOMBIESException.java
- ┃ ┃ ┣ 📜 PotatoMine.java
- ┃ ┃ ┣ 📜 Shovel.java
- ┃ ┃ ┣ 📜 Sunflower.java
- ┃ ┃ ┣ 📜 Support.java
- ┃ ┃ ┣ 📜 WallNut.java
- ┃ ┃ ┗ 📜 Zombies.java
- ┃ ┣ 📂 presentation
- ┃ ┃ ┣ 📂 resources
- ┃ ┃ ┃ ┣ 📂 images
- ┃ ┃ ┃ ┃ ┣ 📂 Fondos
- ┃ ┃ ┃ ┃ ┣ 📂 Nueva carpeta
- ┃ ┃ ┃ ┃ ┣ 📂 Objetos
- ┃ ┃ ┃ ┃ ┣ 📂 Pantallas
- ┃ ┃ ┃ ┃ ┣ 📂 Plantas 
- ┃ ┃ ┃ ┃ ┃ ┣ 📂 Modos
- ┃ ┃ ┃ ┃ ┃ ┗ 📂 Tarjetas
- ┃ ┃ ┃ ┃ ┣ 📂 Zombies
- ┃ ┃ ┃ ┃ ┃ ┣ 📂 Modos
- ┃ ┃ ┃ ┃ ┗ ┗ 📂 Tarjetas
- ┃ ┃ ┃ ┣ 📂 audio
- ┃ ┃ ┣ 📜 AudioManager.java
- ┃ ┃ ┣ 📜 Game.java
- ┃ ┃ ┣ 📜 GameMIvsMO.java
- ┃ ┃ ┣ 📜 GameMIvsMS.java
- ┃ ┃ ┣ 📜 GameMSvsMO.java
- ┃ ┃ ┣ 📜 GameMSvsMS.java
- ┃ ┃ ┣ 📜 GamePvsMO.java
- ┃ ┃ ┣ 📜 GamePvsMS.java
- ┃ ┃ ┣ 📜 PlantsMachines.java
- ┃ ┃ ┣ 📜 Select.java
- ┃ ┃ ┣ 📜 Start.java
- ┃ ┃ ┣ 📜 ZombieMachines.java
- ┃ ┃ ┗ 📜 ZombiePlantSelector.java          
- ┃ ┣ 📂 test
- ┃ ┗ ┗ 📜 GameTest.java
- ┣ 📂 bin
- ┃ ┣ 📂 domain
- ┃ ┗ 📂 presentation
- ┣ 📂 docs
- ┃ ┣ 📂 domain
- ┃ ┃ ┗ 📂 class-use
- ┃ ┣ 📂 presentation
- ┃ ┃ ┗ 📂 class-use
- ┃ ┣ 📂 legal
- ┃ ┣ 📂 class-use
- ┃ ┣ 📂 resource-files
- ┃ ┃ ┗ 📂 fonts
- ┗ ┗ 📂 script-files
 ```
-👉 [Diagrama de clases](./POOBvsZOMBIES.asta)
+POOBvsZOMBIES-POOB/
+├── docs/
+│   └── diseno/
+│       └── POOBvsZOMBIES.asta     ← diagramas de clases (Astah)
+├── src/
+│   ├── domain/                    ← lógica del juego
+│   ├── presentation/              ← interfaz gráfica
+│   │   └── resources/             ← imágenes y sonidos
+│   └── test/
+│       └── GameTest.java
+├── README.md
+└── LICENSE
+```
+
+👉 [Diagrama de clases](./docs/diseno/POOBvsZOMBIES.asta)
+
+La documentación Javadoc se genera con `javadoc -encoding utf-8 -d docs/javadoc src/domain/*.java src/presentation/*.java`.
+
 ---
 
 ## 📌 TODOs / Funcionalidades Futuras
