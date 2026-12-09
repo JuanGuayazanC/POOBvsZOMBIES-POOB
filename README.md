@@ -89,32 +89,6 @@ java -cp bin presentation.Start
 
 ---
 
-## ▶️ Uso
-
-```bash
-# Desde la carpeta del proyecto
-javac src/presentation/Start.java
-java src/presentation/Start
-```
-
-> \[!NOTE]
-> Asegúrate de tener instalado **Java 17 o superior** para garantizar la compatibilidad.
-
-> \[!TIP]
-> Puedes ejecutar directamente la clase `Start` desde tu IDE favorito (ej. **IntelliJ IDEA**, **BlueJ**, **Eclipse**) sin necesidad de compilar manualmente.
-
-> \[!IMPORTANT]
-> La carpeta `resources` dentro de `presentation` debe mantenerse con su estructura, ya que contiene imágenes y sonidos necesarios para el juego.
-
-> \[!WARNING]
-> Si se cambian los nombres de las imágenes o audios, el juego podría no cargarlos correctamente y fallar al iniciar.
-
-> \[!CAUTION]
-> No modifiques los paquetes `domain` y `presentation` sin revisar las dependencias, ya que contienen la lógica principal y la interfaz gráfica.
-
-
----
-
 ## 🧪 Pruebas
 
 Las pruebas están en `src/test/GameTest.java` y usan JUnit 5. Ejecútalas desde tu IDE.
