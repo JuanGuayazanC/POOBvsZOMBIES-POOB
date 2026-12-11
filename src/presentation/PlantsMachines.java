@@ -78,7 +78,7 @@ public class PlantsMachines extends JFrame {
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         setSize(screenSize.width / 2, screenSize.height / 2);
         setLocationRelativeTo(null);
-        AudioManager.playBackgroundMusic("presentation/resources/audio/zombiemachines.wav");
+        AudioManager.playBackgroundMusic("src/presentation/resources/audio/zombiemachines.wav");
         prepareElementsBoard();
     }
 

@@ -97,7 +97,7 @@ public class Game extends JFrame {
         setSize(screenSize.width / 2, screenSize.height / 2);
         setLocationRelativeTo(null);
         promptForInitialValues();
-        AudioManager.playBackgroundMusic("presentation/resources/audio/game.wav");
+        AudioManager.playBackgroundMusic("src/presentation/resources/audio/game.wav");
         prepareElementsBoard();
         prepareElementsMenu();
     }
@@ -206,7 +206,7 @@ public class Game extends JFrame {
         add(shovelButton, BorderLayout.WEST);
 
         JPanel backgroundPanel = new JPanel() {
-            private Image backgroundImage = new ImageIcon("presentation/resources/images/Fondos/backyard.jpg").getImage();
+            private Image backgroundImage = new ImageIcon("src/presentation/resources/images/Fondos/backyard.jpg").getImage();
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
@@ -237,7 +237,7 @@ public class Game extends JFrame {
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
-                ImageIcon background = new ImageIcon("presentation/resources/images/Plantas/Targetas/SeedBank.png");
+                ImageIcon background = new ImageIcon("src/presentation/resources/images/Plantas/Targetas/SeedBank.png");
                 int imageWidth = background.getIconWidth();
                 int imageHeight = background.getIconHeight();
                 int panelWidth = getWidth();
@@ -248,23 +248,23 @@ public class Game extends JFrame {
             }
         };
         plants.setLayout(new FlowLayout(FlowLayout.CENTER,-30, 0));
-        JButton button1 = new JButton(new ImageIcon("presentation/resources/images/Plantas/Targetas/Sunflower.png"));
+        JButton button1 = new JButton(new ImageIcon("src/presentation/resources/images/Plantas/Targetas/Sunflower.png"));
         button1.addActionListener(e -> selectElement("Sunflower", true));
         setInvisibleButton(button1);
         plants.add(button1);
-        JButton button2 = new JButton(new ImageIcon("presentation/resources/images/Plantas/Targetas/Peashooter.png"));
+        JButton button2 = new JButton(new ImageIcon("src/presentation/resources/images/Plantas/Targetas/Peashooter.png"));
         button2.addActionListener(e -> selectElement("Peashooter",true));
         setInvisibleButton(button2);
         plants.add(button2);
-        JButton button3 = new JButton(new ImageIcon("presentation/resources/images/Plantas/Targetas/Wall-nut.png"));
+        JButton button3 = new JButton(new ImageIcon("src/presentation/resources/images/Plantas/Targetas/Wall-nut.png"));
         button3.addActionListener(e -> selectElement("WallNut", true));
         setInvisibleButton(button3);
         plants.add(button3);
-        JButton button4 = new JButton(new ImageIcon("presentation/resources/images/Plantas/Targetas/PotatoMine.png"));
+        JButton button4 = new JButton(new ImageIcon("src/presentation/resources/images/Plantas/Targetas/PotatoMine.png"));
         button4.addActionListener(e -> selectElement("PotatoMine", true));
         setInvisibleButton(button4);
         plants.add(button4);
-        JButton button5 = new JButton(new ImageIcon("presentation/resources/images/Plantas/Targetas/ECIPlant.png"));
+        JButton button5 = new JButton(new ImageIcon("src/presentation/resources/images/Plantas/Targetas/ECIPlant.png"));
         button5.addActionListener(e -> selectElement("ECIPlant", true));
         setInvisibleButton(button5);
         plants.add(button5);
@@ -274,7 +274,7 @@ public class Game extends JFrame {
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
-                ImageIcon background = new ImageIcon("presentation/resources/images/Zombies/Targetas/PackagesDead.png");
+                ImageIcon background = new ImageIcon("src/presentation/resources/images/Zombies/Targetas/PackagesDead.png");
                 int imageWidth = background.getIconWidth();
                 int imageHeight = background.getIconHeight();
                 int panelWidth = getWidth();
@@ -285,23 +285,23 @@ public class Game extends JFrame {
             }
         };
         zombies.setLayout(new FlowLayout(FlowLayout.CENTER,-30, 0));
-        JButton buttonBasic = new JButton(new ImageIcon("presentation/resources/images/Zombies/Targetas/Basic.png"));
+        JButton buttonBasic = new JButton(new ImageIcon("src/presentation/resources/images/Zombies/Targetas/Basic.png"));
         buttonBasic.addActionListener(e -> selectElement("Basic", false));
         setInvisibleButton(buttonBasic);
         zombies.add(buttonBasic);
-        JButton buttonConehead = new JButton(new ImageIcon("presentation/resources/images/Zombies/Targetas/Conehead.png"));
+        JButton buttonConehead = new JButton(new ImageIcon("src/presentation/resources/images/Zombies/Targetas/Conehead.png"));
         buttonConehead.addActionListener(e -> selectElement("Conehead", false));
         setInvisibleButton(buttonConehead);
         zombies.add(buttonConehead);
-        JButton buttonBuckethead = new JButton(new ImageIcon("presentation/resources/images/Zombies/Targetas/Buckethead.png"));
+        JButton buttonBuckethead = new JButton(new ImageIcon("src/presentation/resources/images/Zombies/Targetas/Buckethead.png"));
         buttonBuckethead.addActionListener(e -> selectElement("Buckethead", false));
         setInvisibleButton(buttonBuckethead);
         zombies.add(buttonBuckethead);
-        JButton buttonBrainstein = new JButton(new ImageIcon("presentation/resources/images/Zombies/Targetas/Brainstein.png"));
+        JButton buttonBrainstein = new JButton(new ImageIcon("src/presentation/resources/images/Zombies/Targetas/Brainstein.png"));
         buttonBrainstein.addActionListener(e -> selectElement("Brainstein", false));
         setInvisibleButton(buttonBrainstein);
         zombies.add(buttonBrainstein);
-        JButton buttonECIZombie = new JButton(new ImageIcon("presentation/resources/images/Zombies/Targetas/ECIZombie.png"));
+        JButton buttonECIZombie = new JButton(new ImageIcon("src/presentation/resources/images/Zombies/Targetas/ECIZombie.png"));
         buttonECIZombie.addActionListener(e -> selectElement("ECIZombie", false));
         setInvisibleButton(buttonECIZombie);
         zombies.add(buttonECIZombie);
@@ -483,15 +483,15 @@ public class Game extends JFrame {
     private String getGifForPlant(String plant) {
         switch (plant) {
             case "Sunflower":
-                return "presentation/resources/images/Plantas/gif/Sunflower.gif";
+                return "src/presentation/resources/images/Plantas/gif/Sunflower.gif";
             case "Peashooter":
-                return "presentation/resources/images/Plantas/gif/Peashooter.gif";
+                return "src/presentation/resources/images/Plantas/gif/Peashooter.gif";
             case "WallNut":
-                return "presentation/resources/images/Plantas/gif/Wall-nut.gif";
+                return "src/presentation/resources/images/Plantas/gif/Wall-nut.gif";
             case "PotatoMine":
-                return "presentation/resources/images/Plantas/gif/PotatoMine.gif";
+                return "src/presentation/resources/images/Plantas/gif/PotatoMine.gif";
             case "ECIPlant":
-                return "presentation/resources/images/Plantas/Targetas/ECIPlant.gif";
+                return "src/presentation/resources/images/Plantas/gif/ECIPlant.gif";
             default:
                 return "";
         }
@@ -532,13 +532,13 @@ public class Game extends JFrame {
             case "Basic":
                 return "plantado";
             case "Conehead":
-                return "presentation/resources/images/Zombies/Conehead.gif";
+                return "src/presentation/resources/images/Zombies/Conehead.gif";
             case "Buckethead":
-                return "presentation/resources/images/Zombies/Buckethead.gif";
+                return "src/presentation/resources/images/Zombies/Buckethead.gif";
             case "Brainstein":
-                return "presentation/resources/images/Zombies/Brainstein.gif";
+                return "src/presentation/resources/images/Zombies/Brainstein.gif";
             case "ECIZombie":
-                return "presentation/resources/images/Zombies/ECIZombie.png";
+                return "src/presentation/resources/images/Zombies/ECIZombie.gif";
             default:
                 return "";
         }

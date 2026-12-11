@@ -416,7 +416,7 @@ public class GamePvsMO extends JFrame {
             case "Brainstein":
                 return "src/presentation/resources/images/Zombies/Brainstein.gif";
             case "ECIZombie":
-                return "src/presentation/resources/images/Zombies/ECIZombie.png";
+                return "src/presentation/resources/images/Zombies/ECIZombie.gif";
             default:
                 return "";
         }

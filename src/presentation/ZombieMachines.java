@@ -83,7 +83,7 @@ public class ZombieMachines extends JFrame {
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         setSize(screenSize.width / 2, screenSize.height / 2);
         setLocationRelativeTo(null);
-        //AudioManager.playBackgroundMusic("presentation/resources/audio/zombiemachines.wav");
+        //AudioManager.playBackgroundMusic("src/presentation/resources/audio/zombiemachines.wav");
         prepareElementsBoard();
     }
 
@@ -103,14 +103,14 @@ public class ZombieMachines extends JFrame {
      */
     public void prepareElementsBoard() {
         JPanel buttonPanel = new JPanel(new GridLayout(1, 2));
-        JButton button1 = new JButton( new ImageIcon("presentation/resources/images/Pantallas/ZombiesOriginal.jpg"));
+        JButton button1 = new JButton( new ImageIcon("src/presentation/resources/images/Pantallas/ZombiesOriginal.jpg"));
         button1.addActionListener(e -> {AudioManager.stopBackgroundMusic();
             GamePvsMO game = new GamePvsMO();
             game.setVisible(true);
             dispose();
         });
         buttonPanel.add(button1);
-        JButton button2 = new JButton(new ImageIcon("presentation/resources/images/Pantallas/ZombiesStrategic.jpg"));
+        JButton button2 = new JButton(new ImageIcon("src/presentation/resources/images/Pantallas/ZombiesStrategic.jpg"));
         button2.addActionListener(e -> {AudioManager.stopBackgroundMusic();
             GamePvsMS game = new GamePvsMS();
             game.setVisible(true);

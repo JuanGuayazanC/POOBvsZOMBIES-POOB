@@ -96,7 +96,7 @@ public class Select extends JFrame {
      */
     public void prepareElementsBoard() {
         JPanel buttonPanel = new JPanel(new GridLayout(1, 3));
-        JButton button1 = new JButton(new ImageIcon("src/presentation//resources/images/Pantallas/Player vs Machine.png"));
+        JButton button1 = new JButton(new ImageIcon("src/presentation/resources/images/Pantallas/Player vs Machine.png"));
         buttonPanel.add(button1);
         button1.addActionListener(new ActionListener() {
             @Override
@@ -106,7 +106,7 @@ public class Select extends JFrame {
             }
         });
 
-        JButton button2 = new JButton(new ImageIcon("src/presentation//resources/images/Pantallas/Machine vs Machine.png"));
+        JButton button2 = new JButton(new ImageIcon("src/presentation/resources/images/Pantallas/Machine vs Machine.png"));
         buttonPanel.add(button2);
         button2.addActionListener(new ActionListener() {
             @Override
@@ -116,7 +116,7 @@ public class Select extends JFrame {
             }
         });
 
-        JButton button3 = new JButton(new ImageIcon("src/presentation//resources/images/Pantallas/Player vs Player.png"));
+        JButton button3 = new JButton(new ImageIcon("src/presentation/resources/images/Pantallas/Player vs Player.png"));
         buttonPanel.add(button3);
         button3.addActionListener(new ActionListener() {
             @Override

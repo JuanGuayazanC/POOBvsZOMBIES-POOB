@@ -85,7 +85,7 @@ java -cp bin presentation.Start
 > También puedes ejecutar la clase `Start` desde tu IDE (IntelliJ IDEA, Eclipse o BlueJ).
 
 > [!IMPORTANT]
-> La carpeta `src/presentation/resources` contiene las imágenes y los sonidos del juego. Algunas clases las buscan desde la raíz del repositorio (`src/presentation/...`) y otras desde `src/` (`presentation/...`).
+> La carpeta `src/presentation/resources` contiene las imágenes y los sonidos del juego. Las rutas parten de la raíz del repositorio, así que hay que ejecutarlo desde ahí.
 
 ---
 
