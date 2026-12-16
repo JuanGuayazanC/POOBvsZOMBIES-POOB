@@ -11,8 +11,8 @@ Simulador inspirado en Plants vs Zombies cada uno con habilidades y característ
 SANTIAGO ROCHA DURAN y MARIA IRMA DIAZ ROZO  
 - [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JuanGuayazanC) → [juan.guayazan-c@mail.escuelaing.edu.co](mailto:juan.guayazan-c@mail.escuelaing.edu.co)  
 
-Programación Orientada a Objetos (ISIS POOB - 2 LEC y POOB-201 LAB)  
-Decanatura Ingeniería de Sistemas → Centro de Estudios de Ingeniería de Software  
+Programación Orientada a Objetos (POOB - 2 LEC y POOB-201 LAB)  
+Decanatura Ingeniería de Sistemas (ISIS) → Centro de Estudios de Ingeniería de Software  
 Ingeniería de Sistemas e Ingeniería Estadística  
 Escuela Colombiana de Ingeniería Julio Garavito  
 2024-2  
