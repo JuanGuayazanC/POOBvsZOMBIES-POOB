@@ -9,7 +9,7 @@ Simulador inspirado en Plants vs Zombies cada uno con habilidades y característ
 ## 👥 Autores
 
 SANTIAGO ROCHA DURAN y MARIA IRMA DIAZ ROZO  
-- [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JuanGuayazanC) → [juan.guayazan-c@mail.escuelaing.edu.co](mailto:juan.guayazan-c@mail.escuelaing.edu.co)  
+- [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JuanGuayazanC)  
 
 Programación Orientada a Objetos (POOB - 2 LEC y POOB-201 LAB)  
 Decanatura Ingeniería de Sistemas (ISIS) → Centro de Estudios de Ingeniería de Software  
