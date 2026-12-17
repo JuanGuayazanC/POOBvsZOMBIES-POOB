@@ -1,134 +1,129 @@
-# 📌 POOBvsZOMBIES
+# POOBvsZOMBIES
 
-> ⚠️ Estado: **En desarrollo**
+> ⚠️ Estado: ***FINALIZADO*** Versión académica
 
-Simulador inspirado en Plants vs Zombies cada uno con habilidades y características propias. El objetivo principal es administrar recursos y diseñar tácticas para defenderse o atacar según el modo de juego seleccionado. Explora estrategias entre jugadores y máquinas con nuevos tipos de plantas, zombies, modos de juego y lógica de puntajes.
+Juego de estrategia en Java, tipo *tower defense*: plantas contra zombis, con modos entre jugadores y máquinas, recursos y partidas guardadas.
 
----
+## El problema
 
-## 👥 Autores
+El proyecto final de Programación Orientada a Objetos pedía un juego completo que pusiera a prueba el diseño orientado a objetos: herencia y polimorfismo entre muchos tipos de personajes, varios modos de juego sobre la misma lógica, persistencia y una interfaz gráfica separada del dominio.
 
-SANTIAGO ROCHA DURAN y MARIA IRMA DIAZ ROZO  
-- [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JuanGuayazanC)  
+## La propuesta
 
-Programación Orientada a Objetos (POOB - 2 LEC y POOB-201 LAB)  
-Decanatura Ingeniería de Sistemas (ISIS) → Centro de Estudios de Ingeniería de Software  
-Ingeniería de Sistemas e Ingeniería Estadística  
-Escuela Colombiana de Ingeniería Julio Garavito  
-2024-2  
+Un juego inspirado en el género *tower defense*: las plantas defienden su lado del tablero con soles y los zombis atacan con cerebros.
 
-## 🧠 Índice
+- **Modos de juego:** jugador contra jugador, jugador contra máquina y máquina contra máquina. Las máquinas tienen tres comportamientos: original, inteligente y estratégico.
+- **Personajes:** Peashooter, Sunflower, WallNut, PotatoMine y ECIPlant como plantas; Basic, Conehead, Buckethead, Brainstein y ECIZombie como zombis.
+- **Recursos:** soles para las plantas y cerebros para los zombis, con su generación en el tiempo.
+- **Partidas guardadas:** se guardan y se abren desde un archivo, con su puntaje.
 
-- 📌 [Nombre del Proyecto](#-poobvszombies)
-- 🚀 [Características](#-características)
-- ⚙️ [Tecnologías](#️-tecnologías)
-- 📦 [Instalación](#-instalación-y-requisitos)
-- ▶️ [Uso](#️-uso)
-- 🧪 [Pruebas](#-pruebas)
-- 📁 [Estructura del Proyecto](#-estructura-del-proyecto)
-- 📌 [TODOs / Funcionalidades Futuras](#-todos--funcionalidades-futuras)
-- 👥 [Autores](#-autores)
-- 📄 [Licencia](#-licencia)
+## Arquitectura
 
----
-
-## 🚀 Características
-
-- ✅ Tres modos de juego: PvP, PvM, MvM
-- ✅ Plantas y zombies personalizados (ECIPlant y ECIZombie)
-- ✅ Sistema de recursos: soles y cerebros
-- ✅ Persistencia de partidas y sistema de puntajes
-- ✅ Interfaz gráfica amigable y adaptable
-- ✅ Ideal para fines educativos, desarrollo de lógica y estrategia
-
----
-
-## ⚙️ Tecnologías
-
-![Java](https://img.shields.io/badge/Java-007396?style=flat-square&logo=openjdk&logoColor=white) ![JUnit](https://img.shields.io/badge/JUnit-25A162?style=flat-square&logo=junit5&logoColor=white)
-
-- Lenguaje: `Java`
-- Herramientas: `BlueJ`, `JUnit`, `IntelliJ IDEA`
-- Dependencias: JUnit 5, librerías estándar de Java
-
----
-
-## 📦 Instalación y Requisitos
-
-### Clonar el repositorio
-```bash
-git clone https://github.com/JuanGuayazanC/POOBvsZOMBIES-POOB.git
+```mermaid
+flowchart LR
+    Start[presentation.Start] --> Select[Select: modo y personajes]
+    Select --> Game[Game y GamePvsMO, GameMSvsMS…]
+    Game -->|acciones del jugador| GM[domain.GameManager*]
+    GM --> Board[Board y Cell]
+    GM --> Chars[Plant / Zombies y sus subclases]
+    GM -->|guardar y abrir| File[(Archivo de partida)]
 ```
 
-### Requisitos
+Dos capas: `domain` tiene toda la lógica del juego y `presentation` solo la interfaz Swing, las imágenes y el audio.
 
-* Java 8+
-* BlueJ, Eclipse o IntelliJ IDEA 
-* JUnit 5
+**Decisiones clave:**
+- **Un `GameManager` por modo de juego** (`GameManagerPvsMO`, `GameManagerMIvsMO`, `GameManagerMSvsMS`…): cada modo tiene sus propias reglas de turno y de máquina, sin condicionales dentro de una sola clase.
+- **Personajes por herencia:** `Character` → `Plant` / `Zombies` → cada personaje, con interfaces de comportamiento (`Attacking`, `Defensive`, `Support`, `Generate`, `Movement`, `Evolve`).
 
-### Instalación
+## Tecnologías
 
-1. Abrir el proyecto en BlueJ o importar como proyecto Java en Eclipse
-2. Ejecutar las clases de la capa presentación o el simulador principal
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white) ![Swing](https://img.shields.io/badge/Swing-ED8B00?style=flat-square) ![JUnit 5](https://img.shields.io/badge/JUnit%205-25A162?style=flat-square&logo=junit5&logoColor=white)
 
----
+## Estructura del proyecto
 
-## ▶️ Uso
+```
+📦 POOBvsZOMBIES-POOB
+ ┣ 📂 docs/diseno/
+ ┃ ┗ 📄 POOBvsZOMBIES.asta          # Diagramas de clases (Astah)
+ ┣ 📂 src/
+ ┃ ┣ 📂 domain/                     # Lógica: tablero, personajes, recursos, un GameManager por modo
+ ┃ ┃ ┣ 📜 GameManager.java          # Modo jugador contra jugador; guardar y abrir partidas
+ ┃ ┃ ┣ 📜 Character.java            # Clase base de plantas y zombis
+ ┃ ┃ ┗ 📜 POOBvsZOMBIESException.java # Errores del juego
+ ┃ ┣ 📂 presentation/               # Interfaz Swing
+ ┃ ┃ ┣ 📜 Start.java                # Punto de entrada
+ ┃ ┃ ┣ 📜 Select.java               # Selección de modo y personajes
+ ┃ ┃ ┣ 📜 AudioManager.java         # Música de fondo
+ ┃ ┃ ┗ 📂 resources/                # Imágenes, GIF y audio (unos 84 MB)
+ ┃ ┗ 📂 test/
+ ┃   ┗ 📜 GameTest.java             # 5 pruebas de la interfaz con JUnit 5
+ ┣ ⚙️ .gitignore                    # Excluye compilados
+ ┣ 📄 LICENSE                       # Licencia MIT
+ ┗ 📄 README.md                     # Este archivo
+```
+
+## Requisitos
+
+- Java 8 o superior (JDK).
+- JUnit 5, solo para las pruebas.
+
+Probado con: compila con Java 23 el 2026-12-16.
+
+## Ejecución
 
 ```bash
-# Desde la carpeta del proyecto
+git clone https://github.com/JuanGuayazanC/POOBvsZOMBIES-POOB.git
+cd POOBvsZOMBIES-POOB
 javac -encoding utf-8 -d bin src/domain/*.java src/presentation/*.java
 java -cp bin presentation.Start
 ```
 
-> [!TIP]
-> También puedes ejecutar la clase `Start` desde tu IDE (IntelliJ IDEA, Eclipse o BlueJ).
-
 > [!IMPORTANT]
-> La carpeta `src/presentation/resources` contiene las imágenes y los sonidos del juego. Las rutas parten de la raíz del repositorio, así que hay que ejecutarlo desde ahí.
+> Se ejecuta desde la raíz del repositorio: las imágenes y el audio se cargan con rutas como `src/presentation/resources/...`.
 
----
+También se puede abrir en IntelliJ IDEA, Eclipse o BlueJ y ejecutar la clase `presentation.Start`.
 
-## 🧪 Pruebas
+## Cómo se usa
 
-Las pruebas están en `src/test/GameTest.java` y usan JUnit 5. Ejecútalas desde tu IDE.
+1. En la pantalla de inicio se elige el modo: jugador contra jugador, jugador contra máquina o máquina contra máquina.
+2. Cada lado escoge sus personajes.
+3. Las plantas se colocan gastando soles y los zombis gastando cerebros; los zombis avanzan por las filas del tablero.
+4. La partida se puede guardar y abrir desde un archivo.
 
----
+## Pruebas
 
-## 📁 Estructura del Proyecto
+Las pruebas están en [`src/test/GameTest.java`](src/test/GameTest.java): 5 pruebas con JUnit 5 que revisan que la interfaz del tablero se arme bien (tablero, paneles de plantas, zombis y puntos). Se ejecutan desde el IDE, con JUnit 5 en el *classpath*.
 
-```
-POOBvsZOMBIES-POOB/
-├── docs/
-│   └── diseno/
-│       └── POOBvsZOMBIES.asta     ← diagramas de clases (Astah)
-├── src/
-│   ├── domain/                    ← lógica del juego
-│   ├── presentation/              ← interfaz gráfica
-│   │   └── resources/             ← imágenes y sonidos
-│   └── test/
-│       └── GameTest.java
-├── README.md
-└── LICENSE
-```
+Necesitan: un entorno con pantalla, porque crean componentes Swing.
 
-👉 [Diagrama de clases](./docs/diseno/POOBvsZOMBIES.asta)
+## Problemas comunes
 
-La documentación Javadoc se genera con `javadoc -encoding utf-8 -d docs/javadoc src/domain/*.java src/presentation/*.java`.
+| Síntoma | Solución |
+|---|---|
+| El juego abre sin imágenes ni sonido | Ejecútalo desde la raíz del repositorio, no desde `src/` ni `bin/`. |
+| Las pruebas no compilan | Agrega JUnit 5 al proyecto en tu IDE. |
+| Tildes rotas al compilar | Compila con `-encoding utf-8`. |
 
----
+## Estado y limitaciones conocidas
 
-## 📌 TODOs / Funcionalidades Futuras
+- Las pruebas cubren solo la construcción de la interfaz, no las reglas del juego.
+- Los recursos de audio pesan unos 80 MB en `.wav`, lo que hace lento clonar el repositorio.
 
-* [ ] Añadir sonidos y animaciones
-* [ ] Mejorar interfaz gráfica con controles dinámicos
-* [ ] Integrar un sistema de dificultad progresiva
+## Autores
 
----
+SANTIAGO ROCHA DURÁN · MARÍA IRMA DÍAZ ROZO  
+* [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JuanGuayazanC)
 
-## 📄 Licencia
+Programación Orientada a Objetos (POOB - 2 LEC y POOB-201 LAB)  
+Decanatura de Ingeniería de Sistemas (ISIS) → Centro de Estudios de Ingeniería de Software  
+Ingeniería de Sistemas e Ingeniería Estadística  
+Escuela Colombiana de Ingeniería Julio Garavito  
+2024-2  
 
-Este proyecto está licenciado bajo propósitos académicos y educativos. Puedes consultar el archivo [LICENSE](./LICENSE) para más información.
+## Estadísticas del repositorio
 
----
+![Tamaño del código](https://img.shields.io/github/languages/code-size/JuanGuayazanC/POOBvsZOMBIES-POOB?style=flat-square&label=tama%C3%B1o%20del%20c%C3%B3digo)
 
+## Licencia
+
+El código se distribuye bajo la licencia MIT. Ver [LICENSE](LICENSE).
