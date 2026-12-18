@@ -111,10 +111,10 @@ Necesitan: un entorno con pantalla, porque crean componentes Swing.
 
 ## Autores
 
-SANTIAGO ROCHA DURÁN · MARÍA IRMA DÍAZ ROZO  
+SANTIAGO ROCHA DURÁN y MARÍA IRMA DÍAZ ROZO  
 * [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JuanGuayazanC)
 
-Programación Orientada a Objetos (POOB - 2 LEC y POOB-201 LAB)  
+Programación Orientada a Objetos (POOB-2 LEC y POOB-201 LAB)  
 Decanatura de Ingeniería de Sistemas (ISIS) → Centro de Estudios de Ingeniería de Software  
 Ingeniería de Sistemas e Ingeniería Estadística  
 Escuela Colombiana de Ingeniería Julio Garavito  
